@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TechVerse — Loja de Tecnologia Interativa em 3D</title>
+    <link rel="canonical" href="https://rickdigitalestudio.github.io/profissional-rickdutra/techverse/" />
+    <meta name="robots" content="index, follow" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "TechVerse",
+      "description": "TechVerse: loja de tecnologia com hero 3D arrastável, 298 produtos com fotos originais em Real (BRL), avaliações de clientes, filtros dinâmicos, favoritos, comparação, carrinho real e pedido pelo WhatsApp.",
+      "url": "https://rickdigitalestudio.github.io/profissional-rickdutra/techverse/",
+      "inLanguage": "pt-BR"
+    }
+    </script>
+<meta name="description" content="TechVerse: loja de tecnologia com hero 3D arrastável, 298 produtos com fotos originais em Real (BRL), avaliações de clientes, filtros dinâmicos, favoritos, comparação, carrinho real e pedido pelo WhatsApp.">
+    <!-- OG-ESTUDIO-RICK-DIGITAL -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Estúdio Rick Digital">
+    <meta property="og:title" content="Estúdio Rick Digital — Techverse">
+    <meta property="og:description" content="TechVerse: loja de tecnologia em 3D com 298 produtos por categoria em Real (BRL), avaliações reais, hero 3D, carrinho real e pedido pelo WhatsApp. Criado pelo Estúdio Rick Digital.">
+    <meta property="og:url" content="https://rickdigitalestudio.github.io/profissional-rickdutra/techverse/">
+    <meta property="og:image" content="https://rickdigitalestudio.github.io/profissional-rickdutra/techverse/og-estudio-rick-digital.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Estúdio Rick Digital — Techverse">
+    <meta name="twitter:description" content="TechVerse: loja de tecnologia em 3D com 298 produtos por categoria em Real (BRL), avaliações reais, hero 3D, carrinho real e pedido pelo WhatsApp. Criado pelo Estúdio Rick Digital.">
+    <meta name="twitter:image" content="https://rickdigitalestudio.github.io/profissional-rickdutra/techverse/og-estudio-rick-digital.png">
+    <!-- OG-ESTUDIO-RICK-DIGITAL-END -->
+<link rel="stylesheet" href="css/techverse.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- ================= TOPO ================= -->
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="logo" href="#"><span class="mark">✦</span><span>TechVerse<small>Discover. Shop. Upgrade.</small></span></a>
+    <div class="search">
+      <input id="q" placeholder="Buscar fones, smartwatch, drone…" autocomplete="off" aria-label="Buscar produtos">
+      <button id="searchBtn" aria-label="Buscar">⌕</button>
+      <div class="sug" id="sug"></div>
+    </div>
+    <nav class="nav">
+      <span class="a" data-go="hero">Home</span>
+      <span data-go="catalog">Shop</span>
+      <span data-go="ideas">Ideas</span>
+      <span data-go="deals">Deals</span>
+    </nav>
+    <div class="acts">
+      <button class="icon-btn" id="themeBtn" title="Alternar tema">◐</button>
+      <button class="icon-btn" id="wishBtn" title="Favoritos">♡<i class="badge hide" id="wc">0</i></button>
+      <button class="icon-btn" id="cartBtn" title="Carrinho">🛒<i class="badge hide" id="cc">0</i></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="sub" id="cats"></div>
+
+  <!-- ================= HERO 3D ================= -->
+  <section class="hero reveal" id="hero">
+    <div class="hl">
+      <div class="ey">Discover. Shop. Upgrade.</div>
+      <h1>Latest Tech</h1>
+      <h1 class="r" id="rot">Gadgets</h1>
+      <p>Explore corting-edge gadgets em um carrossel 3D real: arraste, gire, clique na foto e peça direto pelo WhatsApp.</p>
+      <div class="row">
+        <button class="bR" id="shopNow">Shop Now →</button>
+        <button class="bW" id="browseBtn">Browse Collection</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-st="1" data-to="298">0</b><small>produtos 3D</small></div>
+        <div class="stat"><b data-st="1" data-to="4.8">0</b><small>avaliação média</small></div>
+        <div class="stat"><b data-st="1" data-to="12" data-suf="mil+">0</b><small>clientes felizes</small></div>
+        <div class="stat"><b data-st="1" data-to="24" data-suf="h">0</b><small>envio expresso</small></div>
+      </div>
+    </div>
+
+    <div class="hr">
+      <canvas id="hero3d"></canvas>
+
+      <!-- fallback se WebGL não estiver disponível -->
+      <div class="hero-fallback">
+        <div class="float f1"><img src="assets/hero-headphone.jpg" alt="headphone"></div>
+        <div class="float f2"><img src="assets/hero-iphone.jpg" alt="smartphone"></div>
+        <div class="float f3"><img src="assets/hero-watch.jpg" alt="smartwatch"></div>
+      </div>
+
+      <div class="hero-ring"><span>New<br>Arrivals<br>★</span></div>
+      <div class="hero-tip">↔ arraste para girar • clique para abrir</div>
+      <div class="hero-label" id="heroLabel"></div>
+
+      <div class="hero-cap">
+        <img id="capImg" src="assets/prod-watch.jpg" alt="">
+        <div class="t"><b id="capName">Smart Watch Series 9</b><small id="capCat">Wearables • 1/18</small></div>
+        <span class="p" id="capPrice">R$ 1.649,90</span>
+        <span class="hnav"><button id="capPrev" title="Anterior">‹</button><button id="capNext" title="Próximo">›</button></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORIAS ================= -->
+  <section class="cats" id="catGrid"></section>
+
+  <!-- ================= CATÁLOGO ================= -->
+  <section id="catalog">
+    <div class="sec">
+      <div><h2>Trending Products</h2><span class="count" id="count"></span></div>
+      <a id="viewAll">Ver todos os produtos →</a>
+    </div>
+
+    <div class="toolbar">
+      <label for="sort">Ordenar</label>
+      <select id="sort">
+        <option value="featured">Destaques</option>
+        <option value="sold">🔥 Mais vendidos</option>
+        <option value="asc">Menor preço</option>
+        <option value="desc">Maior preço</option>
+        <option value="rate">Melhor avaliação</option>
+        <option value="likes">Mais curtidos</option>
+        <option value="off">Maior desconto</option>
+      </select>
+
+      <div class="rangewrap">
+        <label for="range">Preço</label>
+        <input type="range" id="range" min="50" max="3200" step="20" value="3200">
+        <span class="rval" id="rval">Até R$ 3.200,00</span>
+      </div>
+
+      <div class="views">
+        <button class="vbtn on" data-view="grid" title="Ver grade">▦</button>
+        <button class="vbtn" data-view="list" title="Ver lista">☰</button>
+      </div>
+      <button class="vbtn" id="clearF" style="width:auto;padding:0 13px">Limpar filtros</button>
+    </div>
+
+    <div class="trend" id="trend"></div>
+    <button class="more" id="more">Carregar mais</button>
+  </section>
+
+  <!-- ================= CONFIANÇA ================= -->
+  <div class="trust reveal">
+    <div>🚚 <b>Worldwide Shipping</b><br><small>Fast delivery to US, UK &amp; UAE</small></div>
+    <div>🛡️ <b>Secure Payments</b><br><small>100% safe checkout</small></div>
+    <div>↩️ <b>30-Day Returns</b><br><small>Hassle-free returns</small></div>
+    <div>🎧 <b>Premium Support</b><br><small>24/7 customer support</small></div>
+  </div>
+
+  <!-- ================= IDEIAS ================= -->
+  <section id="ideas">
+    <div class="sec"><div><h2>Ideas for Your Next Upgrade</h2><span class="count">clique em uma ideia e o catálogo se reorganiza</span></div></div>
+    <div class="ideas" id="ideasGrid"></div>
+  </section>
+
+  <!-- ================= DEALS + NEWSLETTER ================= -->
+  <section id="deals">
+    <div class="bottom">
+      <div class="deal reveal">
+        <h3>Exclusive Deals for You!</h3>
+        <p>Save more on top-rated gadgets handpicked just for you. Oferta termina em:</p>
+        <div class="cd">
+          <div><b id="cd1">00</b><small>HORAS</small></div>
+          <div><b id="cd2">00</b><small>MIN</small></div>
+          <div><b id="cd3">00</b><small>SEG</small></div>
+          <div><b id="cd4">07</b><small>OFERTAS</small></div>
+        </div>
+        <button class="bW" id="copyCup">🎟️ Copiar cupom TECH10 (10% OFF)</button>
+      </div>
+
+      <div class="news reveal">
+        <div class="in">
+          <b>Get the Latest Tech &amp; Deals</b>
+          <p>Join our newsletter and never miss an update.</p>
+          <form id="newsForm"><input id="mail" type="email" placeholder="Enter your email"><button class="bR" type="submit">Subscribe</button></form>
+        </div>
+        <div class="emoji">✉️</div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="tk-track">
+        <span>Frete grátis acima de R$ 1.000 <i>✦</i> Garantia de 12 meses <i>✦</i> Fotos originais reais <i>✦</i> Pedido pelo WhatsApp <i>✦</i> Troca em 30 dias <i>✦</i> 298 produtos em 3D <i>✦</i> Pagamento em Real (BRL) <i>✦</i></span>
+        <span>Frete grátis acima de R$ 1.000 <i>✦</i> Garantia de 12 meses <i>✦</i> Fotos originais reais <i>✦</i> Pedido pelo WhatsApp <i>✦</i> Troca em 30 dias <i>✦</i> 298 produtos em 3D <i>✦</i> Pagamento em Real (BRL) <i>✦</i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RODAPÉ ================= -->
+  <div class="footer reveal">
+    <div>✅ <b>100% Authentic</b><br>Genuine only</div>
+    <div>❤️ <b>Trusted by Thousands</b><br>Loved worldwide</div>
+    <div>⭐ <b>Top Rated Store</b><br>High-quality gadgets</div>
+    <div>🛡️ <b>Price Match</b><br>Best prices</div>
+    <div><b>Follow us</b><div class="social" style="margin-top:7px"><a href="#" title="Facebook">ⓕ</a><a href="#" title="Instagram">ⓘ</a><a href="#" title="X">𝕏</a><a href="#" title="YouTube">▶</a><a href="#" title="TikTok">♪</a></div></div>
+  </div>
+</div>
+
+<!-- ================= GAVETA: CARRINHO ================= -->
+<aside class="drawer" id="drawer">
+  <h3>🛒 Seu Carrinho <button id="closeCart" title="Fechar">✕</button></h3>
+  <div class="d-list" id="items"></div>
+  <div class="d-foot">
+    <div class="free" id="free" style="display:none"></div>
+    <div class="line"><span>Subtotal</span><b id="fsub">R$ 0,00</b></div>
+    <div class="line"><span>Cupom TECH10</span><b id="foff">—</b></div>
+    <div class="line"><span>Frete</span><b id="fship">—</b></div>
+    <div class="line tot"><span>Total</span><b id="ftot">R$ 0,00</b></div>
+    <input class="cupom" id="cupom" placeholder="Cupom (TECH10 = 10% OFF)">
+    <button class="bR" style="width:100%;margin-top:10px" id="checkout">Checkout via WhatsApp</button>
+    <button class="bW" style="width:100%;margin-top:8px" id="clearCart">Esvaziar carrinho</button>
+  </div>
+</aside>
+
+<!-- ================= GAVETA: FAVORITOS ================= -->
+<aside class="drawer" id="wdrawer">
+  <h3>♡ Favoritos <button id="closeWish" title="Fechar">✕</button></h3>
+  <div class="d-list" id="witems"></div>
+  <div class="d-foot">
+    <div class="line"><span>Itens salvos</span><b id="wcount">0</b></div>
+    <button class="bW" style="width:100%;margin-top:8px" onclick="toast(' ♥ Seus favoritos ficam salvos neste navegador')">Como funciona?</button>
+  </div>
+</aside>
+
+<!-- ================= BARRA DE COMPARAÇÃO ================= -->
+<div class="cmp-bar" id="cmpBar">
+  <b style="font-size:12.5px">⇄ Comparar</b>
+  <div id="cmpItems" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+  <button class="bR" id="cmpOpen" style="padding:9px 14px;font-size:12px">Comparar</button>
+  <button class="bW" id="cmpClear" style="padding:9px 12px;font-size:12px">Limpar</button>
+</div>
+
+<!-- ================= MODAL: PRODUTO EM 3D ================= -->
+<div class="modal" id="modal">
+  <div class="mbox">
+    <button class="mclose" id="mclose" title="Fechar">✕</button>
+    <div class="mview" id="mview">
+      <div class="grid"></div>
+      <div class="mcard" id="mcard"><img id="mimg" src="assets/prod-watch.jpg" alt="produto"></div>
+      <div class="mhint">↔ arraste a foto para girar em 3D</div>
+    </div>
+    <div class="minfo">
+      <div class="cat-l" id="mcat">Wearables</div>
+      <h2 id="mt">Smart Watch Series 9</h2>
+      <div class="p"><b id="mp">R$ 0,00</b><s id="mold"></s></div>
+      <p class="desc" id="mdesc"></p>
+      <div class="specs" id="mspecs"></div>
+      <div class="colors" id="colors"></div>
+      <div class="qty" style="margin-bottom:16px"><button id="mqm">−</button><span id="mqty">1</span><button id="mqp">+</button></div>
+      <div class="mactions">
+        <button class="bR" id="madd">Adicionar ao carrinho</button>
+        <button class="bW" id="mwish">♡ Favoritar</button>
+        <button class="bW" id="mcmp">⇄ Comparar</button>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.6">Frete grátis para todo o Brasil acima de R$ 1.000 • 30 dias para devolução • Garantia de 12 meses • Estoque atualizado em tempo real • Preços em Real (BRL).</p>
+    </div>
+    <section class="msec" id="revSec">
+      <div class="msec-h"><h3>Avaliações dos clientes</h3><span class="rev-agg" id="revAgg"></span></div>
+      <div class="revs" id="revList"></div>
+      <div class="revform">
+        <b>Avalie este produto</b>
+        <div class="rstars" id="revStars">
+          <button data-s="1" title="1 estrela">★</button><button data-s="2" title="2 estrelas">★</button><button data-s="3" title="3 estrelas">★</button><button data-s="4" title="4 estrelas">★</button><button data-s="5" title="5 estrelas">★</button>
+        </div>
+        <input id="revName" maxlength="30" placeholder="Seu nome (opcional)">
+        <textarea id="revText" maxlength="400" rows="3" placeholder="Conte como foi sua experiência com o produto..."></textarea>
+        <button class="bR" id="revSend">Enviar avaliação</button>
+      </div>
+    </section>
+    <section class="msec" id="recSec">
+      <div class="msec-h"><h3>Recomendados para você</h3><a class="recl" id="recCat">Ver todos →</a></div>
+      <div class="mrecs" id="mrecs"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= MODAL: COMPARAR ================= -->
+<div class="modal" id="cmpModal">
+  <div class="mbox">
+    <button class="mclose" id="cmpClose" title="Fechar">✕</button>
+    <div class="ctable" id="cmpTable"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="to-top" id="toTop" title="Voltar ao topo">↑</button>
+
+<script src="js/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/hero3d.js"></script>
+<script src="js/app.js"></script>
+
+<a class="tv-back" href="../index.html" title="Voltar ao portfólio do Estúdio Rick Digital">&#8592; Voltar ao portfólio</a>
+<p class="credito-estudio">
+  Site criado por <a href="https://rickdigitalestudio.github.io/profissional-rickdutra/" target="_blank" rel="noopener">Estúdio Rick Digital</a> — fotos originais dos produtos • experiências 3D com Three.js
+</p>
+</body>
+</html>
